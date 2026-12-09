@@ -287,7 +287,7 @@ namespace apogee {
         static fn fill(line: string, replace: HashMap<string, any>) -> string { return Translator.fillCount(line, replace, ""); }
         // fill(), with `count` (when not "") standing for a :count `replace` lacks.
         static fn fillCount(line: string, replace: HashMap<string, any>, count: string) -> string {
-            let none = replace == null || replace.size() == 0;
+            let none = replace == null || replace.isEmpty();
             if ((none && count == "") || Str.indexOf(line, ":") < 0) { return line; }
             let sb = new StringBuilder();
             sb.reserve(line.length + 32);

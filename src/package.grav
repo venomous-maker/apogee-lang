@@ -2,11 +2,10 @@
 // a translator over lang/ (app.locale, app.fallback_locale), and the `locale`
 // middleware choosing each request's language from app.locales.
 import "std"
-import "apogee-container"
-import "apogee-config"
-import "apogee-package"
-import "apogee-http"
-import "apogee-routing"
+import { Config, Env } from "apogee-config"
+import { ApogeePackage, PackageContext, Packages } from "apogee-package"
+import { Middleware, Request, Response } from "apogee-http"
+import { Router } from "apogee-routing"
 import "lang.grav"
 
 namespace apogee {
