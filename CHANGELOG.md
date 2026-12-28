@@ -6,6 +6,8 @@ compiler versions it builds with.
 
 ## Unreleased
 
+- Needs grav 1.24.0 or later, and the new releases of the packages it depends on.
+
 ### Fixed
 
 - Brazilian Portuguese (`pt_BR`, `pt-BR`) took Portugal's plural rule: a count of 0 now takes
