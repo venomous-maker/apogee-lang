@@ -6,6 +6,11 @@ compiler versions it builds with.
 
 ## Unreleased
 
+### Fixed
+
+- Brazilian Portuguese (`pt_BR`, `pt-BR`) took Portugal's plural rule: a count of 0 now takes
+  the first form, as CLDR says.
+
 ## 0.2.4 (2026-12-15)
 
 - Dependencies moved to their new releases: apogee-package 0.1.4.
