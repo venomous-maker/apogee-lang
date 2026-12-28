@@ -67,6 +67,9 @@ test "plurals: explicit ranges and the language's forms" {
     assertEq(t.choice("cart.files", 21, null, "ru"), "21 файл")
     assertEq(PluralRules.index("fr", 0), 0)
     assertEq(PluralRules.index("en", 0), 1)
+    // Brazil counts 0 as one; Portugal does not
+    assertEq("${PluralRules.index("pt_BR", 0)} ${PluralRules.index("pt-BR", 1)} ${PluralRules.index("pt-br", 2)}", "0 0 1")
+    assertEq("${PluralRules.index("pt", 0)} ${PluralRules.index("pt_PT", 0)} ${PluralRules.index("pt", 1)}", "1 1 0")
     assertEq(PluralRules.index("ja", 5), 0)
     assertEq(PluralRules.index("pl", 22), 1)
     assertEq(PluralRules.index("ar", 11), 4)
