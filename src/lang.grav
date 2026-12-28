@@ -26,6 +26,8 @@ namespace apogee {
         static fn index(locale: string, n0: long) -> int {
             let n = n0 < 0 ? -n0 : n0;
             let lang = Str.lower(locale);
+            // (Brazil counts 0 as one, Portugal does not)
+            if (lang == "pt_br" || lang == "pt-br") { return n <= 1 ? 0 : 1; }
             let cut = Str.indexOf(lang, "_");
             if (cut < 0) { cut = Str.indexOf(lang, "-"); }
             if (cut > 0) { lang = lang[..cut]; }
@@ -34,7 +36,7 @@ namespace apogee {
                 case "az", "bo", "dz", "id", "ja", "jv", "ka", "km", "kn", "ko", "ms", "th", "tr", "vi", "zh":
                     return 0
                 // n is 0 or 1: the first form
-                case "am", "bh", "fil", "fr", "gun", "hi", "hy", "ln", "mg", "nso", "pt_br", "ti", "wa":
+                case "am", "bh", "fil", "fr", "gun", "hi", "hy", "ln", "mg", "nso", "ti", "wa":
                     return n == 0 || n == 1 ? 0 : 1
                 // Russian, Ukrainian, Belarusian, Serbian, Croatian, Bosnian
                 case "be", "bs", "hr", "ru", "sh", "sr", "uk": {
